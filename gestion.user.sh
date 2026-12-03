@@ -1,0 +1,39 @@
+#!/bin/bash
+
+
+function show_usage()
+{
+    printf "$0 : \n [-h : Help] \n [-V : verrouiller compte utilisateur] \n [-v : Auteurs && Version ] \n [-d : deverrouiller compte utilisateur] \n [-M : Modifier repertoire Utilisateur] \n [-m : Menu textuelle] \n [-g : Menu Graphique] \n" 1>&2; exit 1;
+}
+
+function verrouiller()
+{
+    echo "Donner le nom de l'utilisateur a verrouiller :"
+    read user
+    echo $user >> liste_user_v.txt
+    sudo passwd -l "$user"
+}
+
+
+function deverrouiller()
+{
+    echo "Donner le nom de l'utilisateur a deverrouiller :"
+    read user
+    grep -v "$user" liste_user_v.txt > temp.txt
+    
+    mv temp.txt liste_user_v.txt
+
+    sudo passwd -u "$user"
+}
+
+
+
+
+function modifier()
+{
+    echo "Donner le nom de l'utilisateur a modifier le repertoire :"
+    read user
+    echo "Donner la nouvelle repertoire de l'utilisateur:"
+    read dir
+    sudo usermod -m -d "$dir" $user
+}
