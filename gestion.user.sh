@@ -37,3 +37,12 @@ function modifier()
     read dir
     sudo usermod -m -d "$dir" $user
 }
+
+
+function verrouiller_g()
+{
+    
+        user=$(dialog --clear \
+                --title "Verrouiller" \
+                --inputbox "Entrer le nom de l'utilisateur :" 8 40 \
+                2>&1 1>&3)
