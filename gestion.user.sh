@@ -46,3 +46,17 @@ function verrouiller_g()
                 --title "Verrouiller" \
                 --inputbox "Entrer le nom de l'utilisateur :" 8 40 \
                 2>&1 1>&3)
+        
+        
+
+        echo $user >> liste_user_v.txt
+        sudo passwd -l "$user"
+
+        dialog --title "Verrouiller " \
+                    --no-collapse \
+                    --msgbox "l'utilisateur $user est verrouillé" 20 150
+
+                    if [[ $? -eq $DIALOG_OK ]]; then
+                    menu_graphique
+                    fi
+}
