@@ -27,8 +27,8 @@ sudo apt install dialog
 ## Installation
  
 ```bash
-git clone <url-du-depot>
-cd <nom-du-depot>
+git clone https://github.com/qamro/Scripting-shell-Systeme--Gestion-Des-Utilisateurs
+cd Scripting-shell-Systeme--Gestion-Des-Utilisateurs
 chmod +x script.sh
 ```
  
