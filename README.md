@@ -35,7 +35,7 @@ chmod +x gestion.user.sh
 ## Utilisation
  
 ```bash
-./script.sh [option]
+./gestion.user.sh [option]
 ```
  
 | Option | Description |
