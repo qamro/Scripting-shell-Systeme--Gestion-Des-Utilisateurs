@@ -2,9 +2,6 @@
  
 Script Bash qui permet de **verrouiller**, **déverrouiller** un compte utilisateur Linux et de **modifier son répertoire personnel**, en ligne de commande ou via un menu (texte ou graphique).
  
-**Auteurs :** Aziz ben isamil, Skander Ouada
-**Version :** v0.1
- 
 ## Fonctionnalités
  
 - Verrouiller un compte (`passwd -l`) et mémoriser son nom dans `liste_user_v.txt`
