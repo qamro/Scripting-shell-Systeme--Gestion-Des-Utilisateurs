@@ -29,7 +29,7 @@ sudo apt install dialog
 ```bash
 git clone https://github.com/qamro/Scripting-shell-Systeme--Gestion-Des-Utilisateurs
 cd Scripting-shell-Systeme--Gestion-Des-Utilisateurs
-chmod +x script.sh
+chmod +x gestion.user.sh
 ```
  
 ## Utilisation
