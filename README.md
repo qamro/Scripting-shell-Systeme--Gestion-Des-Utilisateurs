@@ -32,8 +32,6 @@ cd Scripting-shell-Systeme--Gestion-Des-Utilisateurs
 chmod +x script.sh
 ```
  
-> Remplacez `script.sh` par le nom réel du fichier.
- 
 ## Utilisation
  
 ```bash
