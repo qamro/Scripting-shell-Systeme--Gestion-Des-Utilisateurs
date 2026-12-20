@@ -50,16 +50,16 @@ Sans option, le script affiche l'aide d'utilisation.
 ### Exemples
  
 ```bash
-./script.sh -V     # verrouiller un compte (le nom est demandé)
-./script.sh -m     # menu textuel
-./script.sh -g     # menu graphique
+./gestion.user.sh -V     # verrouiller un compte (le nom est demandé)
+./gestion.user.sh -m     # menu textuel
+./gestion.user.sh -g     # menu graphique
 ```
  
 ## Fichiers
  
 | Fichier | Rôle |
 |---------|------|
-| `script.sh` | Script principal |
+| `gestion.user.sh` | Script principal |
 | `help.txt` | Texte d'aide affiché avec `-h` |
 | `liste_user_v.txt` | Liste des comptes verrouillés (créé automatiquement, dans le dossier courant) |
  
