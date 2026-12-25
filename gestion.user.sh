@@ -60,3 +60,27 @@ function verrouiller_g()
                     menu_graphique
                     fi
 }
+
+function deverrouiller_g()
+{
+    
+    user=$(dialog --clear \
+                --title "Deverroulier" \
+                --inputbox "Entrer le nom de l'utilisateur :" 8 40 \
+                2>&1 1>&3)
+
+    grep -vxF -- "$user" liste_user_v.txt > temp.txt
+    
+    mv temp.txt liste_user_v.txt
+
+    sudo passwd -u "$user"
+
+
+    dialog --title "Deverrouiller " \
+                --no-collapse \
+                --msgbox "l'utilisateur $user est deverrouillé" 20 150
+
+                if [[ $? -eq $DIALOG_OK ]]; then
+                menu_graphique
+                fi
+}
