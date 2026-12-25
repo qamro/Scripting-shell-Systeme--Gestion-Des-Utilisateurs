@@ -107,3 +107,34 @@ function modifier_g()
                 menu_graphique
                 fi
 }
+
+function menu_textuel()
+{
+    while :
+do
+	clear
+	echo " "
+	echo "-------------------------------------"
+	echo "            Main Menu "
+	echo "-------------------------------------"
+	echo "[1] Verroulier un compte utilisateur"
+	echo "[2] Deverroulier un compte utilisateur"
+	echo "[3] Modifier le reportoire personnel de l'utilisateur et copier le contenu de son ancien répertoire vers le nouveau"
+    echo "[4] Auteurs et Version"
+	echo "[5] Exit"
+	echo "====================================="
+	echo "Entrez votre choix : [1-5]: "
+	read m_menu
+	
+	case "$m_menu" in
+
+		1) verrouiller;;
+		2) deverrouiller;;
+		3) modifier;;
+        4) echo "Auteurs : Aziz ben isamil && Skander Ouada ||  Version : v0.1"; read; ;;
+		5) exit 0;;
+		*) echo "Choix invalide";
+		echo "Tappez ENTER pour continuer..." ; read ;;
+	esac
+done
+}
