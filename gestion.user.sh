@@ -19,7 +19,7 @@ function deverrouiller()
 {
     echo "Donner le nom de l'utilisateur a deverrouiller :"
     read -r user
-    grep -vxF "$user" liste_user_v.txt > temp.txt
+    grep -vxF -- "$user" liste_user_v.txt > temp.txt
     
     mv temp.txt liste_user_v.txt
 
@@ -33,7 +33,7 @@ function modifier()
 {
     echo "Donner le nom de l'utilisateur a modifier le repertoire :"
     read -r user
-    echo "Donner la nouvelle repertoire de l'utilisateur:"
+    echo "Donner le nouveau repertoire de l'utilisateur:"
     read -r dir
     sudo usermod -m -d "$dir" "$user"
 }
@@ -49,7 +49,7 @@ function verrouiller_g()
         
         
 
-        echo $user >> liste_user_v.txt
+        echo "$user" >> liste_user_v.txt
         sudo passwd -l "$user"
 
         dialog --title "Verrouiller " \
