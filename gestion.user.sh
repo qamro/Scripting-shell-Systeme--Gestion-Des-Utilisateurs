@@ -150,3 +150,99 @@ dialog --title "Auteurs et Version " \
                 menu_graphique
                 fi
 }
+
+function menu_graphique()
+{
+    
+    HEIGHT=15
+    WIDTH=125
+    CHOICE_HEIGHT=4
+    TITLE="Sujet 11"
+    MENU="Veulliez choisir une option:"
+
+    OPTIONS=(1 "Verroulier un compte utilisateur"
+            2 "Deverroulier un compte utilisateur"
+            3 "Modifier le reportoire personnel de l'utilisateur et copier le contenu de son ancien répertoire vers le nouveau"
+            4 "Auteurs et Version")
+
+    exec 3>&1
+
+    CHOICE=$(dialog --clear \
+                    --title "$TITLE" \
+                    --menu "$MENU" \
+                    $HEIGHT $WIDTH $CHOICE_HEIGHT \
+                    "${OPTIONS[@]}" \
+                    2>&1 1>&3)
+
+    clear
+    case $CHOICE in
+            1)
+                verrouiller_g
+                ;;
+            2)
+                deverrouiller_g
+                ;;
+            3)
+                modifier_g
+                ;;
+            4)
+            Auteurs
+            ;;
+    esac
+}
+
+function main()
+{
+
+while getopts ":hVvdMmg" opt; do
+
+    case "$opt" in
+
+    h)
+    cat help.txt
+    exit 0;
+    ;;
+
+    
+
+    v)
+    echo "Auteurs : Aziz ben isamil && Skander Ouada ||  Version : v0.1"
+    ;;
+
+    V)
+    verrouiller
+    ;;
+
+    d)
+    deverrouiller
+    ;;
+
+    M)
+    modifier
+    ;;
+
+    m)
+    menu_textuel
+    ;;
+
+    g)
+    menu_graphique
+    ;;
+    
+    *)
+    show_usage
+    exit 0
+    ;;
+    esac
+
+
+
+
+
+done
+if [ $OPTIND -eq 1 ]; then show_usage exit 1 ; fi
+}
+
+
+
+main $*
