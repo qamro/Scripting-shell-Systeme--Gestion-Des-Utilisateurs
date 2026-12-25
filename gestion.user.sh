@@ -84,3 +84,26 @@ function deverrouiller_g()
                 menu_graphique
                 fi
 }
+
+function modifier_g()
+{
+    user=$(dialog --clear \
+                --title "Modifier" \
+                --inputbox "Entrer le nom de l'utilisateur :" 8 40 \
+                2>&1 1>&3)
+
+    rep=$(dialog --clear \
+                --title "Repertoire" \
+                --inputbox "Entrer le nom nouvelle repertoire pour l'utilisateur $user :" 8 40 \
+                2>&1 1>&3)
+
+    sudo usermod -m -d "$rep" "$user"
+
+    dialog --title "Modifier " \
+                --no-collapse \
+                --msgbox "le repertoire personel de $user est maintenant $rep " 20 150
+
+                if [[ $? -eq $DIALOG_OK ]]; then
+                menu_graphique
+                fi
+}
