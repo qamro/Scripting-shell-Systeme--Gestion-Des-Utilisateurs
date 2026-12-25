@@ -138,3 +138,15 @@ do
 	esac
 done
 }
+
+function Auteurs()
+{
+
+dialog --title "Auteurs et Version " \
+                --no-collapse \
+                --msgbox "Auteurs : Aziz ben isamil && Skander Ouada ||  Version : v0.1" 20 150
+
+                if [[ $? -eq $DIALOG_OK ]]; then
+                menu_graphique
+                fi
+}
