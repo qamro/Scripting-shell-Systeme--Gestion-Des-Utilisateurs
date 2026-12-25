@@ -9,8 +9,8 @@ function show_usage()
 function verrouiller()
 {
     echo "Donner le nom de l'utilisateur a verrouiller :"
-    read user
-    echo $user >> liste_user_v.txt
+    read -r user
+    echo "$user" >> liste_user_v.txt
     sudo passwd -l "$user"
 }
 
@@ -18,8 +18,8 @@ function verrouiller()
 function deverrouiller()
 {
     echo "Donner le nom de l'utilisateur a deverrouiller :"
-    read user
-    grep -v "$user" liste_user_v.txt > temp.txt
+    read -r user
+    grep -vxF "$user" liste_user_v.txt > temp.txt
     
     mv temp.txt liste_user_v.txt
 
@@ -32,10 +32,10 @@ function deverrouiller()
 function modifier()
 {
     echo "Donner le nom de l'utilisateur a modifier le repertoire :"
-    read user
+    read -r user
     echo "Donner la nouvelle repertoire de l'utilisateur:"
-    read dir
-    sudo usermod -m -d "$dir" $user
+    read -r dir
+    sudo usermod -m -d "$dir" "$user"
 }
 
 
